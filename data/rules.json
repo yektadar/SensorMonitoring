@@ -1,0 +1,10 @@
+[
+  { "id": "R1", "name": "Max temperature", "metric": "temperature", "operator": "LessThan", "value": 73, "enabled": true },
+  { "id": "R2", "name": "Pressure band", "metric": "pressure", "operator": "Between", "min": 2, "max": 10, "enabled": true },
+  { "id": "R3", "name": "Max vibration", "metric": "vibration", "operator": "LessThanOrEqual", "value": 5, "enabled": true },
+  { "id": "R4", "name": "Positive temperature", "deviceId": "PUMP-01", "metric": "temperature", "operator": "GreaterThan", "value": 0, "enabled": true },
+  { "id": "R5", "name": "Min pressure", "deviceId": "PUMP-01", "metric": "pressure", "operator": "GreaterThanOrEqual", "value": 1, "enabled": true },
+  { "id": "R6", "name": "Zero vibration", "metric": "vibration", "operator": "Equal", "value": 0, "enabled": false },
+  { "id": "R7", "name": "Overheating Sustained", "deviceId": "PUMP-02", "metric": "temperature", "operator": "SustainedAbove", "threshold": 73, "durationSeconds": 30, "enabled": true },
+  { "id": "R8", "name": "Vibration Sustained", "deviceId": "FAN-03", "metric": "vibration", "operator": "SustainedAbove", "threshold": 5.2, "durationSeconds": 30, "enabled": true }
+]
