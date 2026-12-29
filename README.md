@@ -1,49 +1,106 @@
 # SensorMonitoring
 
-A sensor monitoring backend application built with C# and .NET.
+A sensor monitoring backend built with **C# and .NET 10**.
 
-## Overview
+The application ingests sensor readings, validates data, evaluates configurable monitoring rules, detects alerts, and stores processing results in SQLite.
 
-SensorMonitoring is a backend project focused on ingesting sensor data, validating readings, evaluating configurable monitoring rules, and detecting alerts.
+## Features
 
-The project is being developed with an emphasis on clean architecture, maintainability, separation of concerns, and reliable data processing.
+- JSONL-based sensor data ingestion.
+- Reading validation and physical range checks.
+- Duplicate and conflicting duplicate detection.
+- Idempotent data persistence using SQLite.
+- Configurable rule engine with comparison operators.
+- Stateful `SustainedAbove` rule and alert detection.
+- Transactional storage of readings, violations, and alerts.
+- Time-based aggregation of acceptable readings.
+- ASP.NET Core HTTP API.
+- Automated tests with xUnit.
 
-## Planned Capabilities
+## Architecture
 
-The project aims to support the following capabilities:
+The solution follows a layered architecture inspired by Clean Architecture.
 
-- Sensor data ingestion and validation
-- Physical range validation
-- Configurable rule evaluation
-- Stateful rule evaluation for sustained conditions
-- Alert detection and cooldown handling
-- Persistent data storage
-- Time-based data aggregation
-- Idempotent processing and duplicate detection
-
-These capabilities represent the project's development goals and will be documented as implemented and verified.
+| Project | Responsibility |
+|---|---|
+| **Domain** | Business models and rules. |
+| **Application** | Use cases and processing orchestration. |
+| **Infrastructure** | JSON file sources and SQLite persistence. |
+| **API** | Dependency injection and HTTP endpoints. |
+| **UnitTests** | Automated tests. |
 
 ## Technology Stack
 
-- C#
-- .NET 10
-- ASP.NET Core
+- C# / .NET 10
+- ASP.NET Core Minimal APIs
 - SQLite
+- JSON / JSONL
+- OpenAPI
 - xUnit
-
-## Project Structure
-
-The solution will follow a layered architecture with separate projects for:
-
-- **API:** Application entry point and HTTP endpoints
-- **Application:** Use cases and application orchestration
-- **Domain:** Core business models and domain rules
-- **Infrastructure:** External dependencies and persistence implementations
-- **UnitTests:** Automated unit tests
 
 ## Getting Started
 
-Setup, configuration, and execution instructions will be added as the project develops.
+### Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- Git
+
+### Clone
+
+```bash
+git clone https://github.com/yektadar/SensorMonitoring.git
+cd SensorMonitoring
+```
+
+### Build
+
+```bash
+dotnet build SensorMonitoring.slnx
+```
+
+### Test
+
+```bash
+dotnet test SensorMonitoring.slnx
+```
+
+### Run
+
+```bash
+dotnet run --project src/SensorMonitoring.Api -- data/readings.jsonl data/rules.json
+```
+
+The application processes the input file, prints a processing report, and then starts the HTTP API.
+
+The SQLite database (`sensor.db`) is created in the readings file directory.
+
+## API
+
+### GET `/api/aggregates`
+
+Returns time-based aggregates of acceptable sensor readings.
+
+**Query Parameters:**
+
+- `deviceId`: Sensor device identifier.
+- `metric`: Metric name.
+- `from`: Start of the time range.
+- `to`: End of the time range.
+- `bucketSeconds`: Aggregation bucket duration in seconds.
+
+Example:
+
+```http
+GET /api/aggregates?deviceId=FAN-03&metric=temperature&from=2025-06-01T00:00:00Z&to=2025-06-02T00:00:00Z&bucketSeconds=60
+```
+
+In Development, the OpenAPI document is available at `/openapi/v1.json`.
+
+## Implementation Notes
+
+- Ingestion currently runs once during application startup.
+- Stateful rule and cooldown state are not persisted across application restarts.
+- Metric ranges and alert settings are configured in the API composition root.
 
 ## License
 
